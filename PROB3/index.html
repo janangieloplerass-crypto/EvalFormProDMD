@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Button Column</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+        .button {
+            background-color: #4CAF50; /* Green */
+            border: none;
+            color: white;
+            padding: 15px 32px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            cursor: pointer;
+            border-radius: 12px;
+            width: 200px;
+            box-sizing: border-box;
+            box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+        .button:hover {
+            background-color: #45a049;
+        }
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="splash-screen">
+        <h1>Loading...</h1>
+    </div>
+    <div class="button-container hidden">
+        <a href="student.html" class="button">Student</a>
+        <a href="program_head_account.html" class="button">Program Head</a>
+        <a href="dean.html" class="button">Dean</a>
+        <a href="admin.html" class="button">Admin</a>
+    </div>
+
+    <script>
+        window.addEventListener('load', function() {
+            const splashScreen = document.getElementById('splash-screen');
+            const mainContent = document.querySelector('.button-container');
+
+            splashScreen.style.display = 'none';
+            mainContent.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
